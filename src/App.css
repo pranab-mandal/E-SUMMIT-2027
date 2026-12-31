@@ -1,0 +1,159 @@
+main { padding-top: var(--bar); }
+
+.masthead, .night {
+  color: #f7e9cf;
+  background: linear-gradient(108deg, #0d1619, #192428 55%, #0e181d), url('./assets/paper.webp') center / cover;
+  background-blend-mode: multiply;
+}
+
+.masthead {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: var(--bar);
+  padding: 0 var(--margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #c7a16c;
+  box-shadow: 0 3px 15px #1e151131;
+  font: 600 clamp(13px, 1.13vw, 18px) var(--display);
+}
+
+.brand, .menu { position: relative; z-index: 1; }
+.brand img, footer img {
+  width: clamp(112px, 9.5vw, 160px);
+  filter: sepia(55%) brightness(95%);
+}
+.masthead nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  gap: clamp(21px, 3.1vw, 66px);
+}
+.nav-link {
+  position: relative;
+  padding-block: 12px;
+}
+.nav-link::after, .nav-link::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.nav-link::after {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  rotate: 45deg;
+  bottom: 1px;
+}
+.nav-link::before {
+  bottom: 3.5px;
+  background: linear-gradient(90deg, transparent, var(--gold) 40% 60%, transparent);
+  width: 108%;
+  height: 1px;
+}
+.nav-link[aria-current], .nav-link:hover, .back:hover, .connect a:hover { color: var(--gold); }
+.nav-link[aria-current]::before, .nav-link[aria-current]::after { opacity: 1; }
+
+.contact-link, .cta, .back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  font-family: var(--display);
+  font-weight: 650;
+}
+.contact-link {
+  position: absolute;
+  right: var(--margin);
+  border: 1px solid #cbac79;
+  color: var(--gold);
+  padding: 0.64em 1.1em;
+  transition: 200ms ease;
+}
+.contact-link .arrow { width: 1.3em; transform: rotate(-42deg); }
+.contact-link:hover, .contact-link[aria-current] { background: var(--gold); color: var(--ink); }
+.menu { display: none; }
+
+.kicker {
+  font: 700 clamp(12px, 1.08vw, 20px)/1.4 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+h2 {
+  font: 700 clamp(36px, 4.5vw, 88px)/1.12 var(--display);
+  letter-spacing: -0.04em;
+}
+.arrow.left { transform: rotate(180deg); }
+.arrow.up { transform: rotate(-90deg); }
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--bronze);
+  margin: 0.9rem auto 2.8rem;
+}
+.divider i { width: 8px; height: 8px; rotate: 45deg; background: currentColor; }
+.flourish { width: 115px; }
+.flourish:last-child { transform: scaleX(-1); }
+
+footer {
+  padding: 64px var(--margin);
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 30px;
+  font-size: 18px;
+  border-top: 2px solid var(--gold);
+}
+footer h2 { margin-bottom: 8px; font-size: 25px; color: var(--gold); }
+footer p { line-height: 1.4; margin-top: 12px; }
+.connect a { display: block; width: fit-content; padding-block: 3px; }
+.back { font-size: 14px; }
+
+@media (max-width: 960px) {
+  .masthead nav {
+    top: 100%;
+    bottom: auto;
+    background: #10191c;
+    padding: 18px 10px 32px;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 16px;
+    border-block: 1px solid var(--gold);
+    max-height: calc(100dvh - var(--bar));
+    overflow: auto;
+    justify-content: flex-start;
+    box-shadow: 0 12px 18px #0003;
+  }
+  .masthead nav:not(.open) { display: none; }
+  .contact-link { position: static; margin-top: 12px; }
+  .menu {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-content: center;
+    gap: 6px;
+    margin-right: -8px;
+  }
+  .menu span { background: var(--gold); width: 28px; height: 1.5px; }
+  .menu[aria-expanded="true"] span:first-child { transform: translateY(7.5px) rotate(45deg); }
+  .menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu[aria-expanded="true"] span:last-child { transform: translateY(-7.5px) rotate(-45deg); }
+}
+
+@media (max-width: 660px) {
+  footer { grid-template-columns: 1fr; padding-block: 44px; }
+  .back { justify-self: start; }
+}
+@media (max-height: 540px) {
+  .brand img { width: 95px; }
+  .contact-link { padding-block: 0.4em; }
+}

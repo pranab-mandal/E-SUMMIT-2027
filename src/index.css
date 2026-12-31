@@ -1,0 +1,49 @@
+@import '@fontsource-variable/cinzel';
+@import '@fontsource-variable/eb-garamond';
+@import '@fontsource/great-vibes/latin-400.css';
+
+:root {
+  --ink: #121b20;
+  --gold: #e5c28c;
+  --bronze: #77512b;
+  --paper: #ecd4ad;
+  --display: 'Cinzel Variable', Georgia, serif;
+  --script: 'Great Vibes', cursive;
+  --bar: clamp(70px, 9svh, 88px);
+  --margin: clamp(24px, 5vw, 110px);
+  background: var(--ink);
+  color: var(--ink);
+  font-family: 'EB Garamond Variable', Georgia, serif;
+  scroll-padding-top: var(--bar);
+  scroll-behavior: smooth;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { text-decoration: none; color: inherit; }
+button {
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled { cursor: default; }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid #bf6920; outline-offset: 4px; }
+::selection { background: #6a341e; color: #ffead0; }
+@media (max-width: 760px) {
+  :root { --bar: 62px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  :root { --bar: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

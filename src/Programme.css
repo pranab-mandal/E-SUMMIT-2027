@@ -1,0 +1,139 @@
+.programme, .speakers, .sponsors {
+  position: relative;
+  padding: clamp(66px, 8vw, 144px) var(--margin);
+}
+.programme { border-block: 3px double #b08b54; }
+.programme-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6%;
+}
+.programme .kicker { color: var(--gold); margin-bottom: 16px; }
+.programme h2 { font-size: clamp(48px, 6vw, 96px); }
+.days {
+  display: flex;
+  gap: 10px;
+  margin-top: 36px;
+}
+.days button, .paging button {
+  border: 1px solid;
+  min-height: 44px;
+  padding: 0.65em 1.15em;
+  font: 650 clamp(14px, 1.2vw, 17px) var(--display);
+  transition: 200ms ease;
+}
+.days button { color: var(--gold); border-color: #e4c18e81; }
+.days button:hover { border-color: var(--gold); }
+.days [aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+.schedule details { border-top: 1px solid #d0ab754f; }
+.schedule details:last-child { border-bottom: 1px solid #d0ab754f; }
+.schedule summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  font-size: clamp(23px, 2.35vw, 38px);
+  cursor: pointer;
+  padding: 0.62em 0;
+  gap: 0.5em;
+}
+.schedule summary::-webkit-details-marker { display: none; }
+.schedule summary:hover, details[open] summary { color: var(--gold); }
+.schedule summary span {
+  width: 1.65rem;
+  font: 500 14px var(--display);
+  color: var(--gold);
+}
+.schedule summary i {
+  width: 18px;
+  height: 1px;
+  background: var(--gold);
+  margin-left: auto;
+}
+.schedule summary i::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: inherit;
+  transform: rotate(90deg);
+  transition: 200ms;
+}
+details[open] summary i::after { transform: none; }
+.schedule p {
+  max-width: 54ch;
+  color: #ebdcc7;
+  margin: 0 20px 1.5em 2.7rem;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.45;
+}
+
+.speakers, .sponsors {
+  text-align: center;
+  background: linear-gradient(#f8e4bbc9, #ead3aaad), url('./assets/paper.webp') center / cover;
+}
+.speakers ul {
+  --count: 4;
+  --gap: 2vw;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + var(--gap)) / var(--count) - var(--gap));
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  max-width: 1350px;
+  margin: auto;
+  scrollbar-width: none;
+}
+.speakers li { scroll-snap-align: start; }
+.speakers img {
+  width: 80%;
+  margin: 0 auto 1.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--bronze);
+  padding: 5px;
+  filter: sepia(40%);
+  transition: 300ms;
+}
+.speakers li:hover img { filter: none; }
+.speakers h3 { font-size: clamp(21px, 2vw, 30px); line-height: 1.05; font-weight: 650; }
+.speakers p { font-size: 18px; color: #48341f; line-height: 1.25; margin: 8px auto 0; max-width: 26ch; }
+.paging { display: flex; gap: 13px; justify-content: center; margin-top: 36px; }
+.paging button:hover:not(:disabled) { background: var(--ink); color: var(--gold); }
+.paging button:disabled { opacity: 0.4; }
+
+.sponsors {
+  border-top: 1px solid #bf9f70;
+  background: linear-gradient(#fff7eae6, #f8eedce0), url('./assets/paper.webp') center / cover;
+}
+.sponsors ul {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  max-width: 1380px;
+  margin: auto;
+  gap: clamp(24px, 3.5vw, 75px);
+}
+.sponsors img {
+  width: 100%;
+  height: clamp(56px, 6vw, 96px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 960px) {
+  .speakers ul { --count: 3; }
+  .programme-inner { grid-template-columns: 1fr; gap: 36px; }
+  .days { margin-top: 24px; }
+  .sponsors ul { grid-template-columns: repeat(3, 1fr); gap: 38px; }
+}
+@media (max-width: 650px) {
+  .speakers ul { --count: 2; --gap: 16px; }
+  .speakers img { width: 95%; }
+  .speakers p { font-size: 16px; }
+  .days button { padding-inline: 0.94em; }
+  .sponsors ul { gap: 24px; }
+  .sponsors img { height: 48px; }
+}
