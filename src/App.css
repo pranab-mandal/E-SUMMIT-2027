@@ -1,86 +1,528 @@
-main { padding-top: var(--bar); }
+main { padding-top: 0; }
 
-.masthead, .night {
+.night {
   color: #f7e9cf;
   background: linear-gradient(108deg, #0d1619, #192428 55%, #0e181d), url('./assets/paper.webp') center / cover;
   background-blend-mode: multiply;
 }
 
-.masthead {
+/* ══════════════════════════════════════════════════
+   Full-Bleed Chronicle Folio Navigation System
+   (Zero top horizontal slab — bookmark + pocket watch
+    + vertical chronometer spine + unfolding astrolabe)
+   ══════════════════════════════════════════════════ */
+.folio-chrome {
+  --ms-parchment: #e8d3a6;
+  --ms-aged: #d8bd8c;
+  --ms-ink: #172321;
+  --ms-obsidian: #141f21;
+  --ms-gold: #a98545;
+  --ms-gold-light: #c8a463;
+  --ms-burgundy: #683a2f;
+  --ms-engraving: #8d7754;
+  --pivot-right: 44px;
+  --pivot-top: 44px;
+  font-family: var(--display);
+}
+
+/* ── Top-Left: Hanging Swallowtail Bookmark Ribbon ── */
+.bookmark-ribbon {
+  --ribbon-cut: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%);
   position: fixed;
-  z-index: 10;
-  inset: 0 0 auto;
-  height: var(--bar);
-  padding: 0 var(--margin);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #c7a16c;
-  box-shadow: 0 3px 15px #1e151131;
-  font: 600 clamp(13px, 1.13vw, 18px) var(--display);
-}
-
-.brand, .menu { position: relative; z-index: 1; }
-.brand img, footer img {
-  width: clamp(112px, 9.5vw, 160px);
-  filter: sepia(55%) brightness(95%);
-}
-.masthead nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  inset: 0;
-  gap: clamp(21px, 3.1vw, 66px);
-}
-.nav-link {
-  position: relative;
-  padding-block: 12px;
-}
-.nav-link::after, .nav-link::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  translate: -50%;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-.nav-link::after {
-  width: 6px;
-  height: 6px;
-  background: var(--gold);
-  rotate: 45deg;
-  bottom: 1px;
-}
-.nav-link::before {
-  bottom: 3.5px;
-  background: linear-gradient(90deg, transparent, var(--gold) 40% 60%, transparent);
-  width: 108%;
-  height: 1px;
-}
-.nav-link[aria-current], .nav-link:hover, .back:hover, .connect a:hover { color: var(--gold); }
-.nav-link[aria-current]::before, .nav-link[aria-current]::after { opacity: 1; }
-
-.contact-link, .cta, .back {
+  top: 0;
+  left: clamp(18px, 3vw, 44px);
+  z-index: 40;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8em;
+  padding: 13px 16px 24px;
+  background: var(--ms-obsidian);
+  clip-path: var(--ribbon-cut);
+  box-shadow: 0 8px 20px rgba(10, 14, 16, 0.28);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+}
+/* Fine antique-gold woven ribbon border */
+.bookmark-stitch {
+  position: absolute;
+  inset: 0 4px 5px;
+  border-inline: 1px solid rgba(169, 133, 69, 0.72);
+  border-bottom: 1px solid rgba(169, 133, 69, 0.72);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%);
+  pointer-events: none;
+  transition: border-color 240ms ease;
+}
+.bookmark-ribbon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #683a2f, #a98545 50%, #683a2f);
+}
+.bookmark-ribbon img {
+  width: clamp(82px, 6.8vw, 108px);
+  height: auto;
+  filter: sepia(36%) brightness(102%) contrast(104%);
+  transition: opacity 220ms ease;
+}
+.bookmark-ribbon:hover,
+.bookmark-ribbon:focus-visible {
+  transform: translateY(4px);
+}
+.bookmark-ribbon:hover .bookmark-stitch {
+  border-color: var(--ms-gold-light);
+}
+
+/* ── Top-Right: Live Roman Pocket-Watch Trigger ── */
+.watch-cluster {
+  position: fixed;
+  top: 6px;
+  right: 12px;
+  z-index: 60;
+}
+
+.watch-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  color: var(--ms-parchment);
+  cursor: pointer;
+}
+
+.watch-svg {
+  width: 64px;
+  height: 68px;
+  filter: drop-shadow(0 6px 14px rgba(10, 14, 16, 0.34));
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.watch-trigger:hover .watch-svg {
+  transform: rotate(8deg) scale(1.03);
+}
+.watch-trigger.is-open .watch-svg {
+  transform: rotate(0deg);
+}
+.watch-hand-group,
+.watch-hand-secondary {
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle chamfered parchment-and-ink slip beside the pocket watch */
+.watch-tag {
+  --slip-cut: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: -8px;
+  margin-top: 6px;
+  padding: 7px 18px 7px 16px;
+  background: var(--ms-obsidian);
+  border-block: 1px solid rgba(169, 133, 69, 0.72);
+  border-left: 1px solid rgba(169, 133, 69, 0.72);
+  clip-path: var(--slip-cut);
+  color: var(--ms-parchment);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(10, 14, 16, 0.22);
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+.watch-tag-num {
+  color: var(--ms-gold-light);
+  font-weight: 700;
+  min-width: 14px;
+  text-align: center;
+}
+.watch-tag-sep {
+  width: 4px;
+  height: 4px;
+  rotate: 45deg;
+  background: var(--ms-burgundy);
+  border: 0.5px solid var(--ms-gold);
+}
+.watch-trigger:hover .watch-tag,
+.watch-trigger:focus-visible .watch-tag,
+.watch-trigger.is-open .watch-tag {
+  background: var(--ms-burgundy);
+  border-color: var(--ms-gold-light);
+}
+
+/* ── Right-Edge Book-Edge Thumb-Index Spine (Desktop) ── */
+.chronometer-spine {
+  position: fixed;
+  right: 0;
+  top: 52%;
+  translate: 0 -50%;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 14px 10px 14px 11px;
+  background: rgba(20, 31, 33, 0.86);
+  border-block: 1px solid rgba(169, 133, 69, 0.58);
+  border-left: 1px solid rgba(169, 133, 69, 0.58);
+  border-radius: 7px 0 0 7px;
+  box-shadow: -4px 8px 20px rgba(10, 14, 16, 0.24);
+  transition: opacity 280ms ease;
+}
+.chronometer-spine.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spine-wire {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  right: 12px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(200, 164, 99, 0.42) 12% 88%, transparent);
+  pointer-events: none;
+}
+.spine-needle {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--scroll-progress, 0) * 100%);
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.spine-needle i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  rotate: 45deg;
+  background: #e5c28c;
+  border: 1px solid #683a2f;
+}
+
+.chronometer-spine ul {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.spine-tick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0 3px 2px;
+  color: rgba(232, 211, 166, 0.68);
+  transition: color 220ms ease;
+}
+.spine-num {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  min-width: 15px;
+  text-align: right;
+  transition: color 220ms ease;
+}
+.spine-mark {
+  display: block;
+  width: 5px;
+  height: 1px;
+  background: rgba(200, 164, 99, 0.5);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+/* Hover-revealed mini obsidian-and-gold slip label */
+.spine-slip {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  translate: 8px -50%;
+  padding: 5px 11px;
+  background: var(--ms-obsidian);
+  border: 1px solid rgba(169, 133, 69, 0.78);
+  color: var(--ms-parchment);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(10, 14, 16, 0.28);
+  transition: opacity 200ms ease, translate 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spine-tick:hover,
+.spine-tick:focus-visible,
+.spine-tick[aria-current] {
+  color: #f3ddb0;
+}
+.spine-tick:hover .spine-mark,
+.spine-tick:focus-visible .spine-mark,
+.spine-tick[aria-current] .spine-mark {
+  width: 11px;
+  background: #e5c28c;
+}
+.spine-tick:hover .spine-slip,
+.spine-tick:focus-visible .spine-slip {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* ── Scrim when Astrolabe Dial is open ── */
+.dial-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background: rgba(13, 21, 24, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 340ms ease;
+}
+.dial-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── Unfolded Quarter-Circle Volvelle / Astrolabe Dial ── */
+.astrolabe-dial {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 50;
+  width: 560px;
+  height: 560px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 516px 44px;
+  transform: scale(0.22) rotate(18deg);
+  transition:
+    opacity 320ms ease,
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.astrolabe-dial.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) rotate(0deg);
+}
+
+/* True circular parchment disc (zero sharp 90° clipping artifacts) */
+.astrolabe-disc {
+  position: absolute;
+  width: 956px;
+  height: 956px;
+  right: -434px;
+  top: -434px;
+  border-radius: 50%;
+  border: 2px solid var(--ms-gold);
+  background:
+    radial-gradient(circle, rgba(216, 189, 140, 0.88) 0%, rgba(232, 211, 166, 0.94) 55%, rgba(216, 189, 140, 0.97) 100%),
+    url('./assets/paper.webp') center / cover;
+  box-shadow: 0 22px 58px rgba(10, 14, 16, 0.48), inset 0 0 36px rgba(104, 58, 47, 0.14);
+  pointer-events: none;
+}
+
+.astrolabe-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Live sweeping antique-brass clock hand inside the astrolabe */
+.astrolabe-hand-wrap {
+  position: absolute;
+  right: 44px;
+  top: 44px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.astrolabe-hand {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 2px;
+  transform-origin: 0 50%;
+  display: flex;
+  align-items: center;
+  transition:
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.astrolabe-hand-shaft {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(169, 133, 69, 0.3), #683a2f 55%, #a98545);
+}
+.astrolabe-hand-nib {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  clip-path: polygon(0 20%, 100% 50%, 0 80%, 28% 50%);
+  background: #683a2f;
+}
+
+/* Quiet raven crest & theme subtitle tucked cleanly in the open right pocket outside the 99°–166° hand sweep */
+.astrolabe-emblem {
+  position: absolute;
+  right: 16px;
+  top: 222px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: 78px;
+  text-align: right;
+  color: var(--ms-engraving);
+  pointer-events: none;
+  opacity: 0.78;
+}
+.astrolabe-emblem .raven-mark {
+  width: 22px;
+  height: 19px;
+  color: var(--ms-ink);
+}
+.astrolabe-emblem span {
+  font-family: var(--script);
+  font-size: 16px;
+  color: var(--ms-burgundy);
+  line-height: 1.08;
+}
+
+/* Spiral chapter nodes along the astrolabe arc */
+.astrolabe-list {
+  position: absolute;
+  inset: 0;
+}
+.astrolabe-list li {
+  position: absolute;
+  right: 44px;
+  top: 44px;
+  transform: translate(calc(var(--node-x) + 4.5px), calc(var(--node-y) - 50%));
+  opacity: 0;
+  transition: opacity 280ms ease 140ms;
+}
+.astrolabe-list li.is-contact {
+  transform: translate(calc(var(--node-x) + 8.5px), calc(var(--node-y) - 50%));
+}
+.astrolabe-dial.is-open .astrolabe-list li {
+  opacity: 1;
+}
+
+.astrolabe-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 6px 10px;
+  white-space: nowrap;
+  color: var(--ms-ink);
+  transition: color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.astrolabe-label {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.astrolabe-num {
+  min-width: 18px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ms-engraving);
+  text-align: center;
+}
+.astrolabe-jewel {
+  width: 9px;
+  height: 9px;
+  rotate: 45deg;
+  background: var(--ms-parchment);
+  border: 1.5px solid var(--ms-gold);
+  box-shadow: 0 0 0 3px rgba(232, 211, 166, 0.72);
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.astrolabe-feather {
+  width: 22px;
+  height: 8px;
+  color: var(--ms-burgundy);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 220ms ease, transform 260ms ease;
+}
+
+.astrolabe-link:hover,
+.astrolabe-link:focus-visible,
+.astrolabe-link[aria-current] {
+  color: var(--ms-burgundy);
+}
+.astrolabe-link:hover .astrolabe-jewel,
+.astrolabe-link:focus-visible .astrolabe-jewel,
+.astrolabe-link[aria-current] .astrolabe-jewel {
+  background: var(--ms-burgundy);
+  border-color: var(--ms-ink);
+  transform: scale(1.2);
+}
+.astrolabe-link[aria-current] .astrolabe-num,
+.astrolabe-link:hover .astrolabe-num {
+  color: var(--ms-burgundy);
+}
+.astrolabe-link[aria-current] .astrolabe-feather,
+.astrolabe-link:hover .astrolabe-feather {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Chapter VI: Contact Us styled with a crimson wax-seal dispatch stamp */
+.astrolabe-link.is-seal {
+  padding: 6px 2px 6px 14px;
+}
+.astrolabe-link.is-seal .astrolabe-label {
+  padding: 7px 14px;
+  background: var(--ms-obsidian);
+  color: var(--ms-parchment);
+  border: 1px solid var(--ms-gold);
+  outline: 1px solid var(--ms-obsidian);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+.astrolabe-link.is-seal .arrow {
+  width: 18px;
+  height: 12px;
+  color: var(--ms-burgundy);
+  margin-left: -4px;
+  transition: transform 240ms ease;
+}
+.astrolabe-link.is-seal .astrolabe-jewel {
+  width: 13px;
+  height: 13px;
+  rotate: 0deg;
+  border-radius: 50%;
+  background: var(--ms-burgundy);
+  border: 2px solid var(--ms-gold-light);
+  box-shadow: 0 0 0 2px var(--ms-burgundy);
+}
+.astrolabe-link.is-seal:hover .astrolabe-label,
+.astrolabe-link.is-seal[aria-current] .astrolabe-label {
+  background: var(--ms-burgundy);
+  border-color: var(--ms-gold-light);
+  color: #f6e7c8;
+}
+.astrolabe-link.is-seal:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ── Shared Site Typography, Buttons & Footer ── */
+.cta, .back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
   font-family: var(--display);
   font-weight: 650;
 }
-.contact-link {
-  position: absolute;
-  right: var(--margin);
-  border: 1px solid #cbac79;
-  color: var(--gold);
-  padding: 0.64em 1.1em;
-  transition: 200ms ease;
-}
-.contact-link .arrow { width: 1.3em; transform: rotate(-42deg); }
-.contact-link:hover, .contact-link[aria-current] { background: var(--gold); color: var(--ink); }
-.menu { display: none; }
-
 .kicker {
   font: 700 clamp(12px, 1.08vw, 20px)/1.4 var(--display);
   text-transform: uppercase;
@@ -103,6 +545,7 @@ h2 {
 .divider i { width: 8px; height: 8px; rotate: 45deg; background: currentColor; }
 .flourish { width: 115px; }
 .flourish:last-child { transform: scaleX(-1); }
+.back:hover, .connect a:hover { color: var(--gold); }
 
 footer {
   padding: 64px var(--margin);
@@ -113,47 +556,130 @@ footer {
   font-size: 18px;
   border-top: 2px solid var(--gold);
 }
+footer img {
+  width: clamp(112px, 9.5vw, 160px);
+  filter: sepia(55%) brightness(95%);
+}
 footer h2 { margin-bottom: 8px; font-size: 25px; color: var(--gold); }
 footer p { line-height: 1.4; margin-top: 12px; }
 .connect a { display: block; width: fit-content; padding-block: 3px; }
 .back { font-size: 14px; }
 
-@media (max-width: 960px) {
-  .masthead nav {
-    top: 100%;
-    bottom: auto;
-    background: #10191c;
-    padding: 18px 10px 32px;
+/* ── Responsive Adaptation ── */
+@media (max-width: 860px) {
+  .chronometer-spine { display: none; }
+}
+
+@media (max-width: 640px) {
+  .bookmark-ribbon {
+    left: 16px;
+    padding: 10px 12px 20px;
+  }
+  .bookmark-ribbon img {
+    width: 78px;
+  }
+  .watch-cluster {
+    top: 8px;
+    right: 8px;
+  }
+  .watch-svg {
+    width: 52px;
+    height: 56px;
+  }
+  .watch-tag {
+    display: none;
+  }
+  /* Full-width upper parchment astrolabe folio on small phones */
+  .astrolabe-dial {
+    width: 100vw;
+    height: min(500px, 88dvh);
+    overflow: hidden;
+    border-radius: 0 0 0 42px;
+    transform-origin: top right;
+    transform: translateY(-20px) scale(0.96);
+    border-bottom: 2px solid var(--ms-gold);
+    border-left: 1px solid rgba(169, 133, 69, 0.55);
+    background:
+      linear-gradient(180deg, rgba(216, 189, 140, 0.96), rgba(232, 211, 166, 0.97) 55%, rgba(216, 189, 140, 0.97)),
+      url('./assets/paper.webp') center / cover;
+    box-shadow: 0 18px 40px rgba(10, 14, 16, 0.36);
+  }
+  .astrolabe-disc { display: none; }
+  .astrolabe-dial.is-open {
+    transform: translateY(0) scale(1);
+  }
+  .astrolabe-rings {
+    width: 480px;
+    height: 480px;
+    left: auto;
+    right: -28px;
+    top: -18px;
+    opacity: 0.3;
+  }
+  .astrolabe-hand-wrap { display: none; }
+  .astrolabe-emblem {
+    right: auto;
+    left: 24px;
+    top: 24px;
+    align-items: flex-start;
+  }
+  .astrolabe-list {
+    inset: 92px 24px 28px;
+    display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 16px;
-    border-block: 1px solid var(--gold);
-    max-height: calc(100dvh - var(--bar));
-    overflow: auto;
-    justify-content: flex-start;
-    box-shadow: 0 12px 18px #0003;
+    justify-content: center;
+    gap: 4px;
   }
-  .masthead nav:not(.open) { display: none; }
-  .contact-link { position: static; margin-top: 12px; }
-  .menu {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-content: center;
-    gap: 6px;
-    margin-right: -8px;
+  .astrolabe-list li,
+  .astrolabe-list li.is-contact {
+    position: static;
+    transform: none;
   }
-  .menu span { background: var(--gold); width: 28px; height: 1.5px; }
-  .menu[aria-expanded="true"] span:first-child { transform: translateY(7.5px) rotate(45deg); }
-  .menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .menu[aria-expanded="true"] span:last-child { transform: translateY(-7.5px) rotate(-45deg); }
+  .astrolabe-list li + li {
+    border-top: 1px solid rgba(141, 119, 84, 0.32);
+  }
+  .astrolabe-link {
+    width: 100%;
+    padding: 14px 4px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .astrolabe-feather {
+    margin-left: auto;
+    transform: translateX(-6px);
+  }
+  .astrolabe-link[aria-current] .astrolabe-feather {
+    transform: translateX(0);
+  }
+  .astrolabe-jewel { display: none; }
+  .astrolabe-link.is-seal {
+    padding: 14px 4px 4px;
+    flex-direction: row;
+    justify-content: center;
+    border-top: none;
+  }
+  .astrolabe-link.is-seal .arrow {
+    color: var(--ms-parchment);
+    margin-left: 0;
+  }
+  .astrolabe-list li.is-contact {
+    border-top: none;
+    margin-top: 8px;
+  }
+  .astrolabe-link.is-seal .astrolabe-label {
+    width: 100%;
+    text-align: center;
+    padding: 12px 16px;
+  }
+  .astrolabe-link.is-seal .astrolabe-num,
+  .astrolabe-link.is-seal .astrolabe-feather { display: none; }
+  .astrolabe-link.is-seal .arrow {
+    position: absolute;
+    right: 26px;
+  }
 }
 
 @media (max-width: 660px) {
   footer { grid-template-columns: 1fr; padding-block: 44px; }
   .back { justify-self: start; }
-}
-@media (max-height: 540px) {
-  .brand img { width: 95px; }
-  .contact-link { padding-block: 0.4em; }
 }
