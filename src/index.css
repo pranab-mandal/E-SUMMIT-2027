@@ -9,7 +9,7 @@
   --paper: #ecd4ad;
   --display: 'Cinzel Variable', Georgia, serif;
   --script: 'Great Vibes', cursive;
-  --bar: clamp(70px, 9svh, 88px);
+  --bar: 0px;
   --margin: clamp(24px, 5vw, 110px);
   background: var(--ink);
   color: var(--ink);
@@ -35,10 +35,10 @@ img, svg { display: block; }
 :focus-visible { outline: 3px solid #bf6920; outline-offset: 4px; }
 ::selection { background: #6a341e; color: #ffead0; }
 @media (max-width: 760px) {
-  :root { --bar: 62px; }
+  :root { --bar: 0px; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
-  :root { --bar: 50px; }
+  :root { --bar: 0px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
