@@ -1,5 +1,9 @@
 const FRAME_COUNT = 48
 const clamp = value => Math.min(1, Math.max(0, value))
+const smooth = (a, b, x) => {
+  const t = clamp((x - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
 
 // Keep the first and last images available even on a direct link to About.
 // Decode in small batches and use the nearest ready image during a fast scroll.
@@ -75,18 +79,34 @@ export function startFlight(track, size, progress, reduced) {
     const delta = target - progress.current
     const p = reduced || Math.abs(delta) < 0.001
       ? target
-      : progress.current + delta * (1 - Math.exp(-elapsed / 72))
+      : progress.current + delta * (1 - Math.exp(-elapsed / 68))
     progress.current = p
-    frames.show(1 + Math.round(p * (FRAME_COUNT - 1)))
-    // On phones the text sits below the flight path, so it can stay longer.
-    const leaving = stacked ? clamp((p - 0.47) / 0.17) : clamp((p - 0.04) / 0.3)
-    const entering = stacked ? clamp((p - 0.63) / 0.19) : clamp((p - 0.71) / 0.24)
-    stage.style.setProperty('--leaving', leaving)
-    stage.style.setProperty('--entering', entering)
-    stage.style.setProperty('--position', (p * 100) + '%')
-    cover.inert = leaving > 0.85
-    intro.inert = entering < 0.15
-    hint.inert = entering > 0.5
+
+    // Map background raven flight gently across the scroll while letting the exploded hourglass own p: 0.14..0.52
+    const flightP = smooth(0.28, 0.94, p)
+    frames.show(1 + Math.round(flightP * (FRAME_COUNT - 1)))
+
+    // Cinematic choreography variables consumed by Story.css
+    const heroFade = smooth(0.03, 0.22, p)                  // Header copy & CTA recede as camera dollies in
+    const typeZoom = smooth(0.0, 0.42, p)                   // Giant E-SUMMIT breathes deeper into blur
+    const zoom = smooth(0.0, 0.34, p)                       // Background lens push-in
+    const exploded = smooth(0.16, 0.32, p) * (1 - smooth(0.45, 0.56, p)) // Callouts visible during exploded view
+    const focusBack = smooth(0.50, 0.72, p)                 // Pull DOF focus back onto the raven & About
+    const bgBlur = reduced ? 0 : (1 - focusBack) * (4.5 + zoom * 2.5)
+    const entering = stacked ? smooth(0.68, 0.88, p) : smooth(0.70, 0.92, p)
+
+    stage.style.setProperty('--hero-fade', heroFade.toFixed(4))
+    stage.style.setProperty('--type-zoom', typeZoom.toFixed(4))
+    stage.style.setProperty('--cam-zoom', zoom.toFixed(4))
+    stage.style.setProperty('--exploded', exploded.toFixed(4))
+    stage.style.setProperty('--bg-blur', bgBlur.toFixed(2) + 'px')
+    stage.style.setProperty('--focus-back', focusBack.toFixed(4))
+    stage.style.setProperty('--entering', entering.toFixed(4))
+    stage.style.setProperty('--position', (flightP * 100).toFixed(2) + '%')
+
+    if (cover) cover.inert = heroFade > 0.85
+    if (intro) intro.inert = entering < 0.15
+    if (hint) hint.inert = heroFade > 0.5
     if (p !== target) request = requestAnimationFrame(draw)
   }
 
@@ -108,8 +128,8 @@ export function startFlight(track, size, progress, reduced) {
 
   function look(event) {
     if (reduced || event.pointerType !== 'mouse') return
-    stage.style.setProperty('--look-x', event.clientX / window.innerWidth - 0.5)
-    stage.style.setProperty('--look-y', event.clientY / window.innerHeight - 0.5)
+    stage.style.setProperty('--look-x', (event.clientX / window.innerWidth - 0.5).toFixed(4))
+    stage.style.setProperty('--look-y', (event.clientY / window.innerHeight - 0.5).toFixed(4))
   }
 
   measure()
